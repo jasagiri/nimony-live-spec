@@ -27,6 +27,46 @@ the feature file says that a paid slot stays:
 
 The program runs on as it was. `step3.nim` takes over, and Ann still has the slot.
 
+## How it is used
+
+Only what the demo shows; the tool can do more.
+
+**1. Write down what the program may do.** The feature file is Gherkin, in sentences of your own. A tag
+says what a Scenario is for:
+
+| tag | the Scenario says |
+|---|---|
+| `@start` | how everything begins |
+| `@act` | what one act does: `Given` when, `Then` what changes, or `nothing changes` |
+| `@always` | what holds in every state |
+| none | an example |
+
+    @act
+    Scenario: Pay
+      Given somebody is holding
+      When that user pays
+      Then that user has paid
+
+**2. Say what the sentences mean to the program,** in `booking.words` beside it:
+
+    {who} has paid      => {who} has status Paid
+    {who} pays          => {who} does pay
+
+**3. Write the program.** It includes `booking_rules.nim`, has a proc for each act, and takes acts as
+arguments, so that the examples can be run: `booking Ann hold Bob pay`. See `step1.nim`.
+
+**4. Start it, change it, replace it:**
+
+    live-spec run booking.feature booking.nim
+    live-spec reload booking.feature booking.nim
+
+`run` checks the program and starts it. After a change, `reload` checks the new version while the old one
+runs on. Exit code 0: the new version has taken over, with the state of the old one. Exit code 1: it was
+refused, the reason is printed, and the program runs on as it was.
+
+The rules are about the state machine, not about the rest of the program. And no tool can tell whether
+the feature file says what you want: a person has to read it.
+
 ## What it is built on
 
 - The reload is `nifexec reload` of [nimony#3651](https://github.com/nim-lang/nimony/pull/3651), which
@@ -34,3 +74,12 @@ The program runs on as it was. `step3.nim` takes over, and Ann still has the slo
 - The state machine is checked by [nimony-statemodel](https://github.com/jasagiri/nimony-statemodel)
   (MIT), a nimony plugin. The programs import it from a directory `nimony-statemodel` beside them.
 - `booking_rules.nim`, which the programs include, is written by nimony-live-spec from the feature file.
+
+## Commercial use
+
+The demo is under the MIT license, which allows commercial use. nimony-live-spec itself is proprietary
+and not published. We are considering commercial licenses for it. Nothing is on offer yet: there is no
+price and no date.
+
+If you would use it, please open an issue here and say what kind of program you want to change while it
+runs, and what it must never do. Issues are public, so leave out what is confidential.
