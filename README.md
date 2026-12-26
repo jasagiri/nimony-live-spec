@@ -81,5 +81,8 @@ The demo is under the MIT license, which allows commercial use. nimony-live-spec
 and not published. We are considering commercial licenses for it. Nothing is on offer yet: there is no
 price and no date.
 
-If you would use it, please open an issue here and say what kind of program you want to change while it
-runs, and what it must never do. Issues are public, so leave out what is confidential.
+We are open to funding for it. Grants are welcome. Joint development is possible in a few cases only,
+because we have little time to negotiate rights. We do not do contract work.
+
+If you would use it or help to fund it, please open an issue here and say what kind of program you want
+to change while it runs, and what it must never do. Issues are public, so leave out what is confidential.
