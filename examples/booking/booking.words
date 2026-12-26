@@ -1,0 +1,23 @@
+# What the sentences of booking.feature mean to the program. People read the feature file; this
+# is written with the program, and is for it.
+
+machine: Booking
+people Users: Ann, Bob
+somebody: somebody, that user
+everybody: everybody
+field status of Users: Away, Held, Paid
+field slotFree: true, false
+
+the slot is free              => slotFree is true
+the slot is gone              => slotFree is false
+{who} is away                 => {who} has status Away
+{who} is holding              => {who} has status Held
+{who} has paid                => {who} has status Paid
+nobody is holding             => exactly 0 of Users have status Held
+nobody has paid               => exactly 0 of Users have status Paid
+at most {n} user is holding   => at most {n} of Users have status Held
+at most {n} user has paid     => at most {n} of Users have status Paid
+
+{who} holds                   => {who} does hold
+{who} gives up                => {who} does expire
+{who} pays                    => {who} does pay

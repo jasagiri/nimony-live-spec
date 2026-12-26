@@ -1,0 +1,31 @@
+# What the video shows. "$" is what is typed, "exit code" how it ends, ">" a line of the
+# running program. The times that a successful reload prints are left out.
+
+# step1.nim is booking.nim
+$ live-spec run booking.feature booking.nim
+> one: Ann Paid, Bob Away
+
+# step2.nim is booking.nim: refused, the program goes on as it was
+$ live-spec reload booking.feature booking.nim
+'Nobody holds what is gone' answers 8 cases that no other rule speaks of
+'Only a hold can end, a paid slot stays' answers 8 cases that no other rule speaks of
+'Nobody pays without a hold' answers 8 cases that no other rule speaks of
+theSlotIsSoldOnce: holds in 5 of 5 states
+aFreeSlotHasNoHolder: holds in 1 of 5 states
+3 examples pass
+booking.nim(1) Error: the program does something else than the feature file says when Ann gives up after: Ann holds, then Ann pays. The file says Ann has paid, in the program status[Ann] is Away
+exit code 1
+> one: Ann Paid, Bob Away
+
+# step3.nim is booking.nim: it takes over
+$ live-spec reload booking.feature booking.nim
+'Nobody holds what is gone' answers 8 cases that no other rule speaks of
+'Only a hold can end, a paid slot stays' answers 8 cases that no other rule speaks of
+'Nobody pays without a hold' answers 8 cases that no other rule speaks of
+theSlotIsSoldOnce: holds in 5 of 5 states
+aFreeSlotHasNoHolder: holds in 1 of 5 states
+3 examples pass
+30 cases are the same in the program and the feature file
+exit code 0
+> three: Ann Paid, Bob Away
+> the slot is free: false
