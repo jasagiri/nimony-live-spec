@@ -1,0 +1,16 @@
+{
+ "labels": [
+  "1. The slot is sold to Ann",
+  "one: Ann Paid, Bob Away",
+  "2. Who has paid can give up",
+  "if b.status[u] != Away:",
+  "refused",
+  "3. Without that change",
+  "if b.status[u] == Held:",
+  "applied",
+  "three: Ann Paid, Bob Away",
+  "the slot is free: false",
+  "code",
+  "data"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "labels": [
+  "1. 枠は Ann に売れた",
+  "one: Ann Paid, Bob Away",
+  "2. 払った人も手放せる",
+  "if b.status[u] != Away:",
+  "断られた",
+  "3. その変更を外す",
+  "if b.status[u] == Held:",
+  "適用",
+  "three: Ann Paid, Bob Away",
+  "the slot is free: false",
+  "コード",
+  "データ"
+ ]
+}

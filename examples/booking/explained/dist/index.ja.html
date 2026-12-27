@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>誰も頼んでいないことをする版を、断れるか</title>
+<style>:root { --bg: #ffffff; --fg: #1f2328; --muted: #57606a; --line: #d0d7de; --code: #f6f8fa; --accent: #0550ae; --fig: #ffffff; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0d1117; --fg: #e6edf3; --muted: #9da7b3; --line: #30363d; --code: #161b22; --accent: #79c0ff; --fig: #ffffff; }
+}
+:root[data-theme="dark"] { --bg: #0d1117; --fg: #e6edf3; --muted: #9da7b3; --line: #30363d; --code: #161b22; --accent: #79c0ff; --fig: #ffffff; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.75 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 96px; }
+h1 { font-size: 1.8rem; line-height: 1.35; }
+h2 { margin-top: 2.6em; padding-top: .6em; border-top: 1px solid var(--line); font-size: 1.35rem; }
+h3 { margin-top: 1.8em; font-size: 1.1rem; }
+a { color: var(--accent); }
+code { background: var(--code); padding: .1em .3em; border-radius: 4px; font-size: .9em; }
+pre { background: var(--code); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; overflow-x: auto; line-height: 1.5; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; font-size: .93rem; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+blockquote { margin: 1em 0; padding: .2em 1em; border-left: 4px solid var(--line); color: var(--muted); }
+figure { margin: 1.5em 0; }
+figure svg { display: block; max-width: 100%; max-height: 720px; width: auto; height: auto; margin: 0 auto; background: var(--fig); border-radius: 6px; }
+figcaption { color: var(--muted); font-size: .9rem; text-align: center; margin-top: .4em; }
+details { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; margin: .6em 0; }
+summary { cursor: pointer; font-weight: 600; }
+nav.book { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: .93rem; }
+</style>
+</head>
+<body><main>
+
+<h1>誰も頼んでいないことをする版を、断れるか</h1>
+<blockquote>
+<p>想定読者: Nim を読めて、動画か題名だけを見た人。live reload のコードは読んでいない (聞いて確かめたのではなく、そう想定した)。省いたもの: 差し替えの内部のしくみ (PR の <code>doc/live_reload.md</code> にある)。目安: 3 分。</p>
+</blockquote>
+<p><a href="index.html">English</a> · <a href="https://github.com/nim-lang/nimony/pull/3651#issuecomment-8109041263">動画 22</a> · <a href="https://github.com/jasagiri/nimony-live-spec/tree/main/examples/booking">ソース</a></p>
+<p><strong>断れる。ふつうの文で書いた仕様のファイルと、すべての状態で比べる。いつも成り立つべきことが守られていても、違いがあれば断る。</strong></p>
+<h2>一枚で</h2>
+<figure role="img" aria-label="上から下へ順に並べた手順と、途切れない 2 本の帯 (使っているコードと、データ)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 446" width="520" height="446" font-family="Helvetica, Arial, 'Hiragino Sans', 'Noto Sans JP', sans-serif" role="img" aria-label="上から下へ順に並べた手順と、途切れない 2 本の帯 (使っているコードと、データ)"><rect width="520" height="446" fill="#ffffff"/>
+<text x="46" y="24" font-size="15" fill="#0550ae" text-anchor="end">コード</text>
+<text x="52" y="24" font-size="15" fill="#7d4e00">データ</text>
+<rect x="16" y="34" width="28" height="398" fill="#ddf4ff" stroke="#0550ae"/>
+<rect x="52" y="34" width="28" height="398" fill="#fff8c5" stroke="#9a6700"/>
+<circle cx="30" cy="64" r="11" fill="#0550ae"/>
+<text x="30" y="69" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="30" cy="355" r="11" fill="#0550ae"/>
+<text x="30" y="360" font-size="15" fill="#ffffff" font-weight="700" text-anchor="middle">3</text>
+<text x="96" y="70" font-size="17" fill="#1f2328" font-weight="700" xml:space="preserve">1. 枠は Ann に売れた</text>
+<line x1="80" y1="101" x2="92" y2="101" stroke="#0550ae" stroke-width="1.5"/>
+<text x="96" y="106" font-size="15" fill="#0550ae" font-family="ui-monospace, Menlo, monospace"  xml:space="preserve">one: Ann Paid, Bob Away</text>
+<line x1="96" y1="126" x2="504" y2="126" stroke="#d0d7de"/>
+<text x="96" y="152" font-size="17" fill="#1f2328" font-weight="700" xml:space="preserve">2. 払った人も手放せる</text>
+<rect x="96" y="166" width="223.69" height="28" fill="#f6f8fa" stroke="#57606a"/>
+<text x="104" y="185" font-size="15" fill="#1f2328" font-family="ui-monospace, Menlo, monospace"  xml:space="preserve">if b.status[u] != Away:</text>
+<line x1="150" y1="213" x2="91" y2="213" stroke="#b42318" stroke-width="2"/>
+<line x1="150" y1="194" x2="150" y2="214" stroke="#b42318" stroke-width="2"/>
+<path d="M82 208 l10 10 m0 -10 l-10 10" stroke="#b42318" stroke-width="3" fill="none"/>
+<text x="160" y="218" font-size="15" fill="#b42318" font-weight="700" xml:space="preserve">断られた</text>
+<line x1="80" y1="243" x2="92" y2="243" stroke="#0550ae" stroke-width="1.5"/>
+<text x="96" y="248" font-size="15" fill="#0550ae" font-family="ui-monospace, Menlo, monospace"  xml:space="preserve">one: Ann Paid, Bob Away</text>
+<line x1="96" y1="268" x2="504" y2="268" stroke="#d0d7de"/>
+<text x="96" y="294" font-size="17" fill="#1f2328" font-weight="700" xml:space="preserve">3. その変更を外す</text>
+<rect x="96" y="308" width="223.69" height="28" fill="#f6f8fa" stroke="#57606a"/>
+<text x="104" y="327" font-size="15" fill="#1f2328" font-family="ui-monospace, Menlo, monospace"  xml:space="preserve">if b.status[u] == Held:</text>
+<line x1="150" y1="355" x2="47" y2="355" stroke="#1a7f37" stroke-width="2"/>
+<line x1="150" y1="336" x2="150" y2="356" stroke="#1a7f37" stroke-width="2"/>
+<path d="M48 350 L40 355 L48 360 Z" fill="#1a7f37"/>
+<text x="160" y="360" font-size="15" fill="#1a7f37" font-weight="700" xml:space="preserve">適用</text>
+<line x1="80" y1="385" x2="92" y2="385" stroke="#0550ae" stroke-width="1.5"/>
+<text x="96" y="390" font-size="15" fill="#0550ae" font-family="ui-monospace, Menlo, monospace"  xml:space="preserve">three: Ann Paid, Bob Away</text>
+<line x1="80" y1="407" x2="92" y2="407" stroke="#0550ae" stroke-width="1.5"/>
+<text x="96" y="412" font-size="15" fill="#0550ae" font-family="ui-monospace, Menlo, monospace"  xml:space="preserve">the slot is free: false</text>
+</svg>
+<figcaption>上から下へ順に並べた手順と、途切れない 2 本の帯 (使っているコードと、データ)</figcaption></figure>
+<p>左の帯はコードで、数字は「これから呼ぶと、どの段のコードに届くか」。右の帯はデータ。どちらも、上から下まで動き続ける 1 つのプロセスのもの。</p>
+<table>
+<thead>
+<tr>
+<th>変わるもの</th>
+<th>残るもの</th>
+<th>なぜ残せるか</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>serve</code> の表示だけ。step 2 の <code>expire</code> の変更は断られた</td>
+<td>Ann に売れた枠</td>
+<td>仕様のファイルは、それぞれの行いで何が変わり、ほかは何も変わらない、と書いてある。だから、どの場合にも答えがある</td>
+</tr>
+</tbody></table>
+<h2>順に見る</h2>
+<h3>1. 枠は Ann に売れた</h3>
+<pre><code>$ live-spec run booking.feature booking.nim
+&gt; one: Ann Paid, Bob Away
+</code></pre>
+<h3>2. 払った人も手放せる</h3>
+<pre><code>$ live-spec reload booking.feature booking.nim
+&#39;Nobody holds what is gone&#39; answers 8 cases that no other rule speaks of
+&#39;Only a hold can end, a paid slot stays&#39; answers 8 cases that no other rule speaks of
+&#39;Nobody pays without a hold&#39; answers 8 cases that no other rule speaks of
+theSlotIsSoldOnce: holds in 5 of 5 states
+aFreeSlotHasNoHolder: holds in 1 of 5 states
+3 examples pass
+booking.nim(1) Error: the program does something else than the feature file says when Ann gives up after: Ann holds, then Ann pays. The file says Ann has paid, in the program status[Ann] is Away
+exit code 1
+&gt; one: Ann Paid, Bob Away
+</code></pre>
+<p>変えたところ:</p>
+<pre><code class="language-diff">&lt;   if b.status[u] == Held:
+&gt;   if b.status[u] != Away:
+</code></pre>
+<h3>3. その変更を外す</h3>
+<pre><code>$ live-spec reload booking.feature booking.nim
+&#39;Nobody holds what is gone&#39; answers 8 cases that no other rule speaks of
+&#39;Only a hold can end, a paid slot stays&#39; answers 8 cases that no other rule speaks of
+&#39;Nobody pays without a hold&#39; answers 8 cases that no other rule speaks of
+theSlotIsSoldOnce: holds in 5 of 5 states
+aFreeSlotHasNoHolder: holds in 1 of 5 states
+3 examples pass
+30 cases are the same in the program and the feature file
+exit code 0
+&gt; three: Ann Paid, Bob Away
+&gt; the slot is free: false
+</code></pre>
+<p>変えたところ:</p>
+<pre><code class="language-diff">&lt;   if b.status[u] != Away:
+&gt;   if b.status[u] == Held:
+...
+&lt;   echo &quot;one: Ann &quot;, $booking.status[Ann], &quot;, Bob &quot;, $booking.status[Bob]
+&gt;   echo &quot;three: Ann &quot;, $booking.status[Ann], &quot;, Bob &quot;, $booking.status[Bob]
+&gt;   echo &quot;the slot is free: &quot;, booking.slotFree
+</code></pre>
+<h2>なぜ続けられるか</h2>
+<p>19 では、規則はプログラムの中にある。ここでは人が <code>booking.feature</code> に書き、その文がプログラムの何を指すかを <code>booking.words</code> に書く。step 2 でも、払った状態の人が同時に 2 人になることはなく、例も 3 つとも通る。しかしファイルには <code>Only a hold can end, a paid slot stays</code> (終わるのは仮押さえだけで、払った枠は残る) とある。返事には手順が出る。Ann が押さえ、払い、手放す。</p>
+<h2>どこまでできるか</h2>
+<ul>
+<li>仕様のファイル自体がまちがっていることはある。道具は、1 つの文が何通りの場合を決めているかなどを示すところまで。</li>
+<li>検査をする nimony-live-spec は非公開の製品なので、この例は読めるが、動かすことはできない。ここにあるファイルは MIT ライセンス。</li>
+<li>このページが引用しているのは <code>session.txt</code> で、時刻つきの収録ではない。</li>
+</ul>
+<p>05 や 16 のような番号は、ほかの例を指す: <a href="https://github.com/jasagiri/nimony/tree/live-examples/examples/live">01〜14</a>、<a href="https://github.com/nim-lang/nimony/pull/3651#issuecomment-8109041263">15〜22</a>。</p>
+<h2>理解度チェック</h2>
+<ol>
+<li>step 2 でも例は 3 つとも通る。なぜ断られるのか。</li>
+</ol>
+<details><summary>答え</summary>払ったあとに手放す例が無いだけ。比べるのは例だけでなく、すべての状態。</details><ol start="2">
+<li>払った枠を返せるようにしたいときは、何を変えるか。</li>
+</ol>
+<details><summary>答え</summary>先に仕様のファイル、次にプログラム。人が合意したのはファイルのほうだから。</details><ol start="3">
+<li>19 の検査なら、step 2 を断ったか。</li>
+</ol>
+<details><summary>答え</summary>断らない。払った状態の人は同時に 1 人まで、という規則は守られているから。</details><h2>動かしてみる</h2>
+<p>非公開の nimony-live-spec が無いと動かない。ファイルは読むために置いてある: <a href="https://github.com/jasagiri/nimony-live-spec/tree/main/examples/booking">examples/booking</a>。</p>
+
+
+</main></body>
+</html>
