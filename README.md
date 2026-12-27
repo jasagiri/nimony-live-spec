@@ -19,7 +19,7 @@ One slot is sold to one of two users. The files are in [examples/booking](exampl
 | `step3.nim` | without that change, and with one more line of output |
 | `session.txt` | the commands and their answers |
 
-`step2.nim` still sells the slot at most once, and all three examples pass. It is refused, because
+With `step2.nim` there is still never more than one person who has paid, and all three examples pass. It is refused, because
 the feature file says that a paid slot stays:
 
     booking.nim(1) Error: the program does something else than the feature file says when Ann gives up
