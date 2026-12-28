@@ -1,8 +1,8 @@
 This repository contains a demo. The tool it was made with, nimony-live-spec,
 is not part of it.
 
-1. The files of this repository, README.md and everything in examples/, are under
-   the MIT License below.
+1. The files of this repository, README.md, README.ja.md and everything in
+   examples/, are under the MIT License below.
 
 2. nimony-live-spec is proprietary software. Copyright (c) 2026 jasagiri. All
    rights reserved. It is not published here, and nothing in this repository
