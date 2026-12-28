@@ -1,5 +1,7 @@
 # nimony-live-spec: a demo
 
+English | [日本語](README.ja.md)
+
 A running [nimony](https://github.com/nim-lang/nimony) program is replaced only by a version that does
 what its feature file says.
 
