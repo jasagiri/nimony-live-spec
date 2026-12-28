@@ -52,6 +52,22 @@ says what a Scenario is for:
     {who} has paid      => {who} has status Paid
     {who} pays          => {who} does pay
 
+The sentences can be Japanese, too. The feature file then begins with `# language: ja` and has the
+Japanese keywords of Gherkin:
+
+    @act
+    シナリオ: 支払い
+      前提 ある人は仮押さえ中
+      もし その人が支払う
+      ならば その人は支払い済み
+
+and in `booking.words`:
+
+    {who}は支払い済み    => {who} has status Paid
+    {who}が支払う        => {who} does pay
+
+What the tool answers is still partly English, with your sentences in it. The demo here is in English only.
+
 **3. Write the program.** It includes `booking_rules.nim`, has a proc for each act, and takes acts as
 arguments, so that the examples can be run: `booking Ann hold Bob pay`. See `step1.nim`.
 
